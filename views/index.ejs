@@ -1,0 +1,154 @@
+<%- include('./partials/header') %>
+
+<!-- HERO BANNER -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-text">
+      <p class="hero-eyebrow"><i class="fas fa-bolt"></i> Today's Best Deals</p>
+      <h1 class="hero-title">Everything You<br><span>Love. Delivered.</span></h1>
+      <p class="hero-sub">Millions of products. Unbeatable prices. Fast delivery to your door.</p>
+      <div class="hero-btns">
+        <a href="/products" class="btn btn-primary btn-lg"><i class="fas fa-store"></i> Shop Now</a>
+        <a href="/products?category=Electronics" class="btn btn-outline btn-lg"><i class="fas fa-bolt"></i> Today's Deals</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong>2M+</strong><span>Products</span></div>
+        <div class="stat"><strong>50M+</strong><span>Happy Customers</span></div>
+        <div class="stat"><strong>4.8★</strong><span>Avg Rating</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-cards-stack">
+        <% featured.slice(0,3).forEach((p, i) => { %>
+          <div class="hero-mini-card" style="--delay: <%= i * 0.15 %>s">
+            <img src="<%= p.image %>" alt="<%= p.name %>">
+            <div>
+              <p><%= p.name.substring(0,28) %>...</p>
+              <strong>$<%= p.price.toFixed(2) %></strong>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEALS RIBBON -->
+<section class="deals-ribbon">
+  <div class="container">
+    <div class="ribbon-items">
+      <div class="ribbon-item"><i class="fas fa-truck"></i><span>Free Delivery over $35</span></div>
+      <div class="ribbon-divider">|</div>
+      <div class="ribbon-item"><i class="fas fa-undo"></i><span>30-Day Returns</span></div>
+      <div class="ribbon-divider">|</div>
+      <div class="ribbon-item"><i class="fas fa-shield-alt"></i><span>Buyer Protection</span></div>
+      <div class="ribbon-divider">|</div>
+      <div class="ribbon-item"><i class="fas fa-headset"></i><span>24/7 Support</span></div>
+      <div class="ribbon-divider">|</div>
+      <div class="ribbon-item"><i class="fas fa-credit-card"></i><span>Secure Payments</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Shop by Category</h2>
+      <a href="/products" class="see-all">See all <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="categories-grid">
+      <% [
+        {name:'Electronics', icon:'fa-laptop', color:'#667eea'},
+        {name:'Clothing', icon:'fa-tshirt', color:'#f093fb'},
+        {name:'Kitchen', icon:'fa-utensils', color:'#4facfe'},
+        {name:'Books', icon:'fa-book', color:'#43e97b'},
+        {name:'Home', icon:'fa-home', color:'#fa709a'},
+        {name:'Sports', icon:'fa-dumbbell', color:'#f77062'},
+        {name:'Toys', icon:'fa-gamepad', color:'#a18cd1'}
+      ].forEach(cat => { %>
+        <a href="/products?category=<%= cat.name %>" class="category-card" style="--cat-color: <%= cat.color %>">
+          <div class="cat-icon"><i class="fas <%= cat.icon %>"></i></div>
+          <span><%= cat.name %></span>
+        </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- FLASH DEALS -->
+<% if (deals.length > 0) { %>
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><i class="fas fa-bolt" style="color:#f90"></i> Lightning Deals</h2>
+      <span class="deal-timer"><i class="fas fa-clock"></i> Ends in: <span id="timer">02:45:30</span></span>
+    </div>
+    <div class="products-grid">
+      <% deals.forEach(product => { %>
+        <%- include('./partials/product-card', {product}) %>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<!-- FEATURED PRODUCTS -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Featured Products</h2>
+      <a href="/products" class="see-all">See all <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="products-grid">
+      <% featured.forEach(product => { %>
+        <%- include('./partials/product-card', {product}) %>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- BEST SELLERS -->
+<% if (bestSellers.length > 0) { %>
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><i class="fas fa-trophy" style="color:#f90"></i> Best Sellers</h2>
+      <a href="/products" class="see-all">See all <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="products-grid">
+      <% bestSellers.forEach(product => { %>
+        <%- include('./partials/product-card', {product}) %>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<!-- PROMO BANNER -->
+<section class="promo-banner">
+  <div class="container">
+    <div class="promo-grid">
+      <div class="promo-card promo-prime">
+        <i class="fab fa-amazon fa-3x"></i>
+        <h3>Try Prime FREE</h3>
+        <p>Unlimited fast delivery, exclusive deals, and more.</p>
+        <a href="#" class="btn btn-primary">Start Free Trial</a>
+      </div>
+      <div class="promo-card promo-app">
+        <i class="fas fa-mobile-alt fa-3x"></i>
+        <h3>Get the App</h3>
+        <p>Shop anywhere, anytime with our mobile app.</p>
+        <a href="#" class="btn btn-outline-white">Download Now</a>
+      </div>
+      <div class="promo-card promo-sell">
+        <i class="fas fa-store fa-3x"></i>
+        <h3>Sell With Us</h3>
+        <p>Reach millions of customers. Start selling today.</p>
+        <a href="#" class="btn btn-outline-white">Learn More</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('./partials/footer') %>

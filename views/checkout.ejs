@@ -1,0 +1,153 @@
+<%- include('./partials/header') %>
+
+<div class="container" style="padding-top:2rem; padding-bottom:3rem;">
+  <h1 class="page-title"><i class="fas fa-lock"></i> Secure Checkout</h1>
+
+  <div class="checkout-layout">
+    <!-- Checkout Form -->
+    <div class="checkout-form">
+
+      <!-- Shipping Address -->
+      <div class="checkout-section">
+        <h3><span class="step-num">1</span> Shipping Address</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="John" class="form-input">
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Doe" class="form-input">
+          </div>
+          <div class="form-group form-full">
+            <label>Street Address</label>
+            <input type="text" placeholder="123 Main Street" class="form-input">
+          </div>
+          <div class="form-group">
+            <label>City</label>
+            <input type="text" placeholder="New York" class="form-input">
+          </div>
+          <div class="form-group">
+            <label>State</label>
+            <select class="form-input">
+              <option>New York</option>
+              <option>California</option>
+              <option>Texas</option>
+              <option>Florida</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>ZIP Code</label>
+            <input type="text" placeholder="10001" class="form-input">
+          </div>
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="text" placeholder="+1 555 000 0000" class="form-input">
+          </div>
+        </div>
+      </div>
+
+      <!-- Delivery Options -->
+      <div class="checkout-section">
+        <h3><span class="step-num">2</span> Delivery Options</h3>
+        <div class="delivery-options">
+          <label class="delivery-option selected">
+            <input type="radio" name="delivery" value="standard" checked>
+            <div class="delivery-info">
+              <strong>Standard (FREE)</strong>
+              <span>Arrives Tomorrow</span>
+            </div>
+            <span class="delivery-price free">FREE</span>
+          </label>
+          <label class="delivery-option">
+            <input type="radio" name="delivery" value="express">
+            <div class="delivery-info">
+              <strong>Express</strong>
+              <span>Arrives Today by 9pm</span>
+            </div>
+            <span class="delivery-price">$9.99</span>
+          </label>
+          <label class="delivery-option">
+            <input type="radio" name="delivery" value="priority">
+            <div class="delivery-info">
+              <strong>Priority</strong>
+              <span>Arrives in 2 hours</span>
+            </div>
+            <span class="delivery-price">$19.99</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Payment -->
+      <div class="checkout-section">
+        <h3><span class="step-num">3</span> Payment Method</h3>
+        <div class="payment-methods">
+          <label class="payment-method selected">
+            <input type="radio" name="payment" value="card" checked>
+            <i class="fas fa-credit-card"></i> Credit / Debit Card
+          </label>
+          <label class="payment-method">
+            <input type="radio" name="payment" value="paypal">
+            <i class="fab fa-paypal"></i> PayPal
+          </label>
+          <label class="payment-method">
+            <input type="radio" name="payment" value="apple">
+            <i class="fab fa-apple-pay"></i> Apple Pay
+          </label>
+        </div>
+
+        <div class="card-form">
+          <div class="form-group form-full">
+            <label>Card Number</label>
+            <input type="text" placeholder="1234 5678 9012 3456" class="form-input" maxlength="19">
+          </div>
+          <div class="form-group form-full">
+            <label>Cardholder Name</label>
+            <input type="text" placeholder="John Doe" class="form-input">
+          </div>
+          <div class="form-group">
+            <label>Expiry Date</label>
+            <input type="text" placeholder="MM/YY" class="form-input">
+          </div>
+          <div class="form-group">
+            <label>CVV</label>
+            <input type="text" placeholder="123" class="form-input" maxlength="4">
+          </div>
+        </div>
+      </div>
+
+      <form action="/checkout/place-order" method="POST">
+        <button type="submit" class="btn btn-primary btn-block btn-xl">
+          <i class="fas fa-lock"></i> Place Order — $<%= total.toFixed(2) %>
+        </button>
+      </form>
+      <p class="checkout-legal">By placing your order, you agree to ShopNow's <a href="#">Conditions of Use</a> and <a href="#">Privacy Notice</a>.</p>
+    </div>
+
+    <!-- Order Summary -->
+    <div class="order-summary sticky-summary">
+      <h3>Order Summary</h3>
+      <div class="checkout-items">
+        <% cartItems.forEach(item => { %>
+          <div class="checkout-item">
+            <img src="<%= item.image %>" alt="<%= item.name %>" class="checkout-item-img">
+            <div class="checkout-item-info">
+              <p><%= item.name.substring(0,35) %>...</p>
+              <p>Qty: <%= item.qty %></p>
+            </div>
+            <span>$<%= (item.price * item.qty).toFixed(2) %></span>
+          </div>
+        <% }) %>
+      </div>
+      <div class="summary-rows">
+        <div class="summary-row"><span>Subtotal</span><span>$<%= subtotal.toFixed(2) %></span></div>
+        <div class="summary-row"><span>Shipping</span><span class="<%= shipping === 0 ? 'free-shipping' : '' %>"><%= shipping === 0 ? 'FREE' : '$' + shipping.toFixed(2) %></span></div>
+        <div class="summary-row"><span>Tax</span><span>$<%= tax.toFixed(2) %></span></div>
+        <div class="summary-row total-row"><span>Total</span><span>$<%= total.toFixed(2) %></span></div>
+      </div>
+      <div class="secure-msg"><i class="fas fa-shield-alt"></i> 128-bit SSL Encrypted Checkout</div>
+    </div>
+  </div>
+</div>
+
+<%- include('./partials/footer') %>

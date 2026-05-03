@@ -1,0 +1,34 @@
+<%- include('./partials/header') %>
+
+<div class="container" style="padding-top:2rem;">
+  <div class="breadcrumb">
+    <a href="/">Home</a> <i class="fas fa-chevron-right"></i>
+    <span>Search Results</span>
+  </div>
+
+  <h2 class="search-heading">
+    <% if (query) { %>
+      <%= results.length %> results for "<strong><%= query %></strong>"
+      <% if (category !== 'All') { %> in <strong><%= category %></strong><% } %>
+    <% } else { %>
+      All Products in <strong><%= category %></strong>
+    <% } %>
+  </h2>
+
+  <% if (results.length === 0) { %>
+    <div class="empty-state">
+      <i class="fas fa-search fa-4x"></i>
+      <h3>No results found for "<%= query %>"</h3>
+      <p>Try different keywords or browse our categories</p>
+      <a href="/products" class="btn btn-primary">Browse All Products</a>
+    </div>
+  <% } else { %>
+    <div class="products-grid">
+      <% results.forEach(product => { %>
+        <%- include('./partials/product-card', {product}) %>
+      <% }) %>
+    </div>
+  <% } %>
+</div>
+
+<%- include('./partials/footer') %>

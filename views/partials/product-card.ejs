@@ -1,0 +1,37 @@
+<div class="product-card">
+  <% if (product.badge) { %>
+    <span class="product-badge badge-<%= product.badge.toLowerCase().replace(/\s+/g,'-').replace(/[^a-z0-9-]/g,'') %>"><%= product.badge %></span>
+  <% } %>
+
+  <a href="/products/<%= product.id %>" class="product-img-link">
+    <img src="<%= product.image %>" alt="<%= product.name %>" class="product-img" loading="lazy">
+  </a>
+
+  <div class="product-info">
+    <a href="/products/<%= product.id %>" class="product-name"><%= product.name %></a>
+
+    <div class="product-rating">
+      <% for(let i = 1; i <= 5; i++) { %>
+        <i class="fas fa-star<%= i <= Math.round(product.rating) ? '' : (i - product.rating < 1 ? '-half-alt' : '') %>" style="color:<%= i <= product.rating ? '#f90' : '#ccc' %>"></i>
+      <% } %>
+      <span class="rating-count">(<%= product.reviews.toLocaleString() %>)</span>
+    </div>
+
+    <div class="product-price">
+      <span class="price-current">$<%= product.price.toFixed(2) %></span>
+      <span class="price-original">$<%= product.originalPrice.toFixed(2) %></span>
+      <span class="price-save">Save <%= Math.round((1 - product.price/product.originalPrice)*100) %>%</span>
+    </div>
+
+    <p class="product-shipping"><i class="fas fa-truck"></i> FREE delivery <strong>Tomorrow</strong></p>
+
+    <form action="/cart/add" method="POST" class="add-to-cart-form">
+      <input type="hidden" name="productId" value="<%= product.id %>">
+      <input type="hidden" name="qty" value="1">
+      <input type="hidden" name="redirect" value="/products">
+      <button type="submit" class="btn btn-primary btn-sm">
+        <i class="fas fa-cart-plus"></i> Add to Cart
+      </button>
+    </form>
+  </div>
+</div>

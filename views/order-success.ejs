@@ -1,0 +1,29 @@
+<%- include('./partials/header') %>
+
+<div class="container" style="padding: 4rem 1rem; text-align:center">
+  <div class="success-card">
+    <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+    <h1>Order Placed Successfully!</h1>
+    <p class="success-msg">Thank you for your purchase. Your order has been confirmed.</p>
+    <div class="order-num">
+      <span>Order Number:</span>
+      <strong><%= orderNum %></strong>
+    </div>
+    <p class="delivery-est"><i class="fas fa-truck"></i> Estimated delivery: <strong>Tomorrow by 9pm</strong></p>
+    <div class="success-actions">
+      <a href="/" class="btn btn-primary btn-lg"><i class="fas fa-home"></i> Continue Shopping</a>
+      <a href="#" class="btn btn-outline btn-lg"><i class="fas fa-list"></i> Track Order</a>
+    </div>
+    <div class="success-steps">
+      <div class="success-step active"><i class="fas fa-check"></i><span>Order Placed</span></div>
+      <div class="success-step-line active"></div>
+      <div class="success-step"><i class="fas fa-box"></i><span>Processing</span></div>
+      <div class="success-step-line"></div>
+      <div class="success-step"><i class="fas fa-shipping-fast"></i><span>Shipped</span></div>
+      <div class="success-step-line"></div>
+      <div class="success-step"><i class="fas fa-home"></i><span>Delivered</span></div>
+    </div>
+  </div>
+</div>
+
+<%- include('./partials/footer') %>

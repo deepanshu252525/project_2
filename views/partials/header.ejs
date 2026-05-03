@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopNow – Everything You Need</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <span><i class="fas fa-shipping-fast"></i> Free shipping on orders over $35</span>
+    <span>|</span>
+    <span><i class="fas fa-phone"></i> 1-800-SHOPNOW</span>
+    <span>|</span>
+    <span><i class="fas fa-lock"></i> Secure Shopping</span>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <!-- Logo -->
+    <a href="/" class="logo">
+      <span class="logo-shop">Shop</span><span class="logo-now">Now</span>
+      <i class="fas fa-bolt logo-bolt"></i>
+    </a>
+
+    <!-- Search Bar -->
+    <form action="/search" method="GET" class="search-form">
+      <select name="category" class="search-cat">
+        <option value="All">All</option>
+        <% ['Electronics','Clothing','Kitchen','Books','Home','Sports','Toys'].forEach(cat => { %>
+          <option value="<%= cat %>"><%= cat %></option>
+        <% }) %>
+      </select>
+      <input type="text" name="q" placeholder="Search products, brands and more..." class="search-input" value="<%= typeof query !== 'undefined' ? query : '' %>">
+      <button type="submit" class="search-btn"><i class="fas fa-search"></i></button>
+    </form>
+
+    <!-- Nav Actions -->
+    <div class="nav-actions">
+      <a href="/products" class="nav-link"><i class="fas fa-store"></i><span>Shop</span></a>
+      <a href="/cart" class="nav-link cart-link">
+        <i class="fas fa-shopping-cart"></i>
+        <span>Cart</span>
+        <% if (cartCount > 0) { %>
+          <span class="badge"><%= cartCount %></span>
+        <% } %>
+      </a>
+      <a href="#" class="nav-link"><i class="fas fa-user"></i><span>Sign In</span></a>
+    </div>
+  </div>
+
+  <!-- Category Nav -->
+  <div class="cat-nav">
+    <div class="cat-nav-inner">
+      <a href="/products" class="cat-link"><i class="fas fa-th-large"></i> All Categories</a>
+      <a href="/products?category=Electronics" class="cat-link"><i class="fas fa-laptop"></i> Electronics</a>
+      <a href="/products?category=Clothing" class="cat-link"><i class="fas fa-tshirt"></i> Clothing</a>
+      <a href="/products?category=Kitchen" class="cat-link"><i class="fas fa-utensils"></i> Kitchen</a>
+      <a href="/products?category=Books" class="cat-link"><i class="fas fa-book"></i> Books</a>
+      <a href="/products?category=Home" class="cat-link"><i class="fas fa-home"></i> Home</a>
+      <a href="/products?category=Sports" class="cat-link"><i class="fas fa-dumbbell"></i> Sports</a>
+      <a href="/products?category=Toys" class="cat-link"><i class="fas fa-gamepad"></i> Toys</a>
+    </div>
+  </div>
+</nav>

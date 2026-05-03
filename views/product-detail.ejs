@@ -1,0 +1,197 @@
+<%- include('./partials/header') %>
+
+<div class="container" style="padding-top:2rem;">
+  <!-- Breadcrumb -->
+  <div class="breadcrumb">
+    <a href="/">Home</a> <i class="fas fa-chevron-right"></i>
+    <a href="/products">Products</a> <i class="fas fa-chevron-right"></i>
+    <a href="/products?category=<%= product.category %>"><%= product.category %></a> <i class="fas fa-chevron-right"></i>
+    <span><%= product.name.substring(0,40) %>...</span>
+  </div>
+
+  <div class="detail-layout">
+    <!-- Product Images -->
+    <div class="detail-images">
+      <div class="main-image-wrap">
+        <img src="<%= product.image %>" alt="<%= product.name %>" class="main-image" id="mainImg">
+        <% if (product.badge) { %>
+          <span class="product-badge badge-<%= product.badge.toLowerCase().replace(/\s+/g,'-').replace(/[^a-z0-9-]/g,'') %> badge-large"><%= product.badge %></span>
+        <% } %>
+      </div>
+      <div class="thumb-grid">
+        <img src="<%= product.image %>" class="thumb active" onclick="switchImage(this, '<%= product.image %>')">
+        <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=100&h=100&fit=crop" class="thumb" onclick="switchImage(this, 'https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=600&h=450&fit=crop')">
+        <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=100&h=100&fit=crop" class="thumb" onclick="switchImage(this, 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=600&h=450&fit=crop')">
+      </div>
+    </div>
+
+    <!-- Product Info -->
+    <div class="detail-info">
+      <p class="detail-category"><a href="/products?category=<%= product.category %>"><%= product.category %></a></p>
+      <h1 class="detail-title"><%= product.name %></h1>
+
+      <div class="detail-rating">
+        <% for(let i = 1; i <= 5; i++) { %>
+          <i class="fas fa-star" style="color:<%= i <= product.rating ? '#f90' : '#ddd' %>"></i>
+        <% } %>
+        <span class="rating-num"><%= product.rating %></span>
+        <span class="rating-count"><%= product.reviews.toLocaleString() %> ratings</span>
+        <span class="rating-divider">|</span>
+        <span class="in-stock" style="color: <%= product.stock > 10 ? '#28a745' : '#f90' %>">
+          <i class="fas fa-check-circle"></i>
+          <%= product.stock > 10 ? 'In Stock' : product.stock + ' left in stock' %>
+        </span>
+      </div>
+
+      <div class="detail-price">
+        <span class="detail-price-current">$<%= product.price.toFixed(2) %></span>
+        <span class="detail-price-original">$<%= product.originalPrice.toFixed(2) %></span>
+        <span class="detail-price-save">You save $<%= (product.originalPrice - product.price).toFixed(2) %> (<%= Math.round((1 - product.price/product.originalPrice)*100) %>%)</span>
+      </div>
+
+      <div class="detail-delivery">
+        <p><i class="fas fa-truck" style="color:#28a745"></i> <strong>FREE delivery Tomorrow</strong> — Order within <span style="color:#c45500">8 hrs 24 mins</span></p>
+        <p><i class="fas fa-map-marker-alt" style="color:#555"></i> Deliver to New York 10001</p>
+      </div>
+
+      <!-- Add to Cart -->
+      <div class="detail-actions">
+        <form action="/cart/add" method="POST" class="detail-form">
+          <input type="hidden" name="productId" value="<%= product.id %>">
+          <div class="qty-selector">
+            <label>Qty:</label>
+            <select name="qty" class="qty-select">
+              <% for(let i = 1; i <= Math.min(product.stock, 10); i++) { %>
+                <option value="<%= i %>"><%= i %></option>
+              <% } %>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">
+            <i class="fas fa-cart-plus"></i> Add to Cart
+          </button>
+        </form>
+
+        <form action="/cart/add" method="POST">
+          <input type="hidden" name="productId" value="<%= product.id %>">
+          <input type="hidden" name="qty" value="1">
+          <input type="hidden" name="redirect" value="/checkout">
+          <button type="submit" class="btn btn-secondary btn-block">
+            <i class="fas fa-bolt"></i> Buy Now
+          </button>
+        </form>
+
+        <form action="/cart/wishlist/toggle" method="POST">
+          <input type="hidden" name="productId" value="<%= product.id %>">
+          <input type="hidden" name="redirect" value="/products/<%= product.id %>">
+          <button type="submit" class="btn btn-wishlist btn-block">
+            <i class="fa<%= inWishlist ? 's' : 'r' %> fa-heart" style="color:<%= inWishlist ? '#e31' : 'inherit' %>"></i>
+            <%= inWishlist ? 'Saved to Wishlist' : 'Add to Wishlist' %>
+          </button>
+        </form>
+      </div>
+
+      <div class="detail-guarantees">
+        <div class="guarantee"><i class="fas fa-shield-alt"></i><span>Secure transaction</span></div>
+        <div class="guarantee"><i class="fas fa-undo"></i><span>30-day returns</span></div>
+        <div class="guarantee"><i class="fas fa-award"></i><span>1-year warranty</span></div>
+      </div>
+    </div>
+
+    <!-- Price Box (Amazon-style sidebar) -->
+    <div class="price-box">
+      <p class="price-box-price">$<%= product.price.toFixed(2) %></p>
+      <p class="price-box-shipping"><i class="fas fa-truck"></i> FREE delivery <strong>Tomorrow</strong></p>
+      <p class="price-box-stock" style="color:<%= product.stock > 10 ? '#28a745' : '#f90' %>">
+        <%= product.stock > 10 ? 'In Stock' : 'Only ' + product.stock + ' left!' %>
+      </p>
+      <form action="/cart/add" method="POST">
+        <input type="hidden" name="productId" value="<%= product.id %>">
+        <input type="hidden" name="qty" value="1">
+        <button type="submit" class="btn btn-primary btn-block" style="margin:8px 0">Add to Cart</button>
+      </form>
+      <form action="/cart/add" method="POST">
+        <input type="hidden" name="productId" value="<%= product.id %>">
+        <input type="hidden" name="qty" value="1">
+        <input type="hidden" name="redirect" value="/checkout">
+        <button type="submit" class="btn btn-secondary btn-block">Buy Now</button>
+      </form>
+      <div style="margin-top:12px; font-size:13px; color:#555;">
+        <p><i class="fas fa-shield-alt"></i> Secure transaction</p>
+        <p style="margin-top:4px;"><i class="fas fa-store"></i> Ships from <strong>ShopNow</strong></p>
+        <p style="margin-top:4px;"><i class="fas fa-box"></i> Sold by <strong>ShopNow</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Description + Features -->
+  <div class="detail-description">
+    <div class="desc-tabs">
+      <button class="desc-tab active" onclick="showTab('about')">About this item</button>
+      <button class="desc-tab" onclick="showTab('features')">Key Features</button>
+      <button class="desc-tab" onclick="showTab('reviews')">Customer Reviews</button>
+    </div>
+
+    <div id="about" class="tab-content active">
+      <p class="desc-text"><%= product.description %></p>
+    </div>
+    <div id="features" class="tab-content" style="display:none">
+      <ul class="feature-list">
+        <% product.features.forEach(f => { %>
+          <li><i class="fas fa-check-circle" style="color:#28a745"></i> <%= f %></li>
+        <% }) %>
+      </ul>
+    </div>
+    <div id="reviews" class="tab-content" style="display:none">
+      <div class="reviews-summary">
+        <div class="review-score">
+          <span class="big-rating"><%= product.rating %></span>
+          <div>
+            <% for(let i = 1; i <= 5; i++) { %>
+              <i class="fas fa-star" style="color:<%= i <= product.rating ? '#f90' : '#ddd' %>"></i>
+            <% } %>
+            <p><%= product.reviews.toLocaleString() %> global ratings</p>
+          </div>
+        </div>
+        <div class="review-bars">
+          <% [[5,72],[4,18],[3,6],[2,2],[1,2]].forEach(([star, pct]) => { %>
+            <div class="review-bar-row">
+              <span><%= star %> star</span>
+              <div class="review-bar"><div class="review-bar-fill" style="width:<%= pct %>%"></div></div>
+              <span><%= pct %>%</span>
+            </div>
+          <% }) %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Related Products -->
+  <% if (related.length > 0) { %>
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title">Customers also bought</h2>
+    </div>
+    <div class="products-grid">
+      <% related.forEach(product => { %>
+        <%- include('./partials/product-card', {product}) %>
+      <% }) %>
+    </div>
+  </section>
+  <% } %>
+</div>
+
+<script>
+function switchImage(el, src) {
+  document.getElementById('mainImg').src = src;
+  document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+}
+function showTab(id) {
+  document.querySelectorAll('.tab-content').forEach(t => t.style.display = 'none');
+  document.querySelectorAll('.desc-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).style.display = 'block';
+  event.target.classList.add('active');
+}
+</script>
+
+<%- include('./partials/footer') %>
